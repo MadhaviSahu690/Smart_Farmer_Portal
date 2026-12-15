@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Crop - Smart Farmer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit Crop</h2>
+
+        <form id="editCropForm">
+
+            <input
+                type="text"
+                id="crop_name"
+                placeholder="Crop Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="crop_type"
+                placeholder="Crop Type"
+                required
+            >
+
+            <input
+                type="number"
+                id="quantity"
+                placeholder="Quantity"
+                min="1"
+                required
+            >
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Price"
+                min="0"
+                required
+            >
+
+            <input
+                type="text"
+                id="season"
+                placeholder="Season"
+                required
+            >
+
+            <textarea
+                id="description"
+                placeholder="Description"
+            ></textarea>
+
+            <button type="submit">
+                Update Crop
+            </button>
+
+        </form>
+
+        <br>
+
+        <button onclick="window.location.href='crop-list.html?view=my'">
+            Back to My Crops
+        </button>
+
+    </div>
+
+    <script src="../js/editCrop.js"></script>
+
+</body>
+
+</html>

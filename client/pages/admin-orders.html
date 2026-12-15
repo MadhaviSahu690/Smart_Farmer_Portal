@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Orders - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body class="bg-green-100">
+
+    <header class="bg-green-800 text-white p-5">
+
+        <div class="flex justify-between items-center">
+
+            <h1 class="text-3xl font-bold">
+                🌾 Smart Farmer
+            </h1>
+
+            <a
+                href="admin-dashboard.html"
+                class="bg-white text-green-800 px-5 py-2 rounded-lg">
+
+                Admin Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="p-8">
+
+        <h2 class="text-4xl font-bold text-green-700">
+            📦 All Orders
+        </h2>
+
+        <p class="text-gray-600 mt-2">
+            Monitor all orders placed on the Smart Farmer platform.
+        </p>
+
+        <div
+            id="ordersContainer"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+            <p>
+                Loading orders...
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="../js/admin-orders.js"></script>
+
+</body>
+
+</html>

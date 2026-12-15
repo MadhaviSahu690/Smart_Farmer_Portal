@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Government Schemes - Smart Farmer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-green-50">
+
+    <header class="bg-green-900 text-white p-5">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+            <div>
+
+                <h1 class="text-3xl font-bold">
+                    🏛️ Government Schemes
+                </h1>
+
+                <p class="mt-1">
+                    Government schemes and benefits for farmers
+                </p>
+
+            </div>
+
+            <a
+                href="dashboard.html"
+                class="bg-white text-green-900 px-5 py-2 rounded-lg">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="max-w-7xl mx-auto p-8">
+
+        <h2 class="text-3xl font-bold text-green-900 mb-6">
+
+            Available Schemes
+
+        </h2>
+
+
+        <div
+            id="schemesContainer"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <p class="text-gray-600">
+                Loading schemes...
+            </p>
+
+        </div>
+
+
+        <p
+            id="noSchemes"
+            class="hidden text-xl text-gray-600">
+
+            No government schemes available.
+
+        </p>
+
+    </main>
+
+
+    <script src="../js/government-schemes.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Farming - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-green-50">
+
+
+    <!-- HEADER -->
+
+    <header class="bg-green-800 text-white p-5">
+
+        <div
+            class="max-w-7xl mx-auto flex justify-between items-center">
+
+            <div>
+
+                <h1 class="text-3xl font-bold">
+
+                    🚜 Advanced Farming
+
+                </h1>
+
+                <p class="mt-1">
+
+                    Modern farming techniques for better
+                    productivity and resource management
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="dashboard.html"
+                class="bg-white text-green-800 px-5 py-2 rounded-lg">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="max-w-7xl mx-auto p-8">
+
+
+        <!-- SEARCH -->
+
+        <div class="mb-8">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search farming technique or crop..."
+                class="w-full p-4 border rounded-xl shadow-sm">
+
+        </div>
+
+
+
+        <!-- CARDS -->
+
+        <div
+            id="farmingContainer"
+            class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <p class="text-gray-600">
+
+                Loading farming techniques...
+
+            </p>
+
+        </div>
+
+
+
+        <!-- NO RESULT -->
+
+        <p
+            id="noResults"
+            class="hidden text-xl text-gray-600 mt-8">
+
+            No farming technique found.
+
+        </p>
+
+
+    </main>
+
+
+
+    <script src="../js/advance-farming.js"></script>
+
+</body>
+
+</html>

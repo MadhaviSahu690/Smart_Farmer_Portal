@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f0fdf4;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #166534;
+            color: white;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .welcome h2 {
+            margin-top: 0;
+            color: #166534;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin: 0;
+            color: #166534;
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 12px 0 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+            color: #166534;
+        }
+
+        .feature-card p {
+            color: #555;
+            min-height: 45px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .green {
+            background: #16a34a;
+        }
+
+        .blue {
+            background: #2563eb;
+        }
+
+        .orange {
+            background: #ea580c;
+        }
+
+        @media (max-width: 900px) {
+            .stats,
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>🌾 Smart Farmer</h1>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome, <span id="userName">Farmer</span></h2>
+            <p><strong>Email:</strong> <span id="userEmail"></span></p>
+            <p><strong>Role:</strong> <span id="userRole"></span></p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>🌱 My Crops</h3>
+                <p id="totalCrops">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>📦 Pending Orders</h3>
+                <p id="pendingOrders">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>💰 Total Sales</h3>
+                <p id="totalSales">₹0</p>
+            </div>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>🌾 Add Crop</h3>
+                <p>Add a new crop for consumers and other farmers.</p>
+                <a href="add-crop.html" class="btn green">Add Crop</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🌱 My Crops</h3>
+                <p>View, edit and delete only your own crops.</p>
+                <a href="crop-list.html?view=my" class="btn green">My Crops</a>
+            </div>
+            <div class="bg-white shadow-lg rounded-xl p-6">
+    <h3 class="text-xl font-bold">🌾 Other Farmers' Crops</h3>
+
+    <p class="text-gray-600 mt-2">
+        View and buy crops added by other farmers.
+    </p>
+
+    <a
+        href="crop-list.html?view=others"
+        class="inline-block bg-blue-600 text-white px-5 py-2 rounded-lg mt-4">
+        View All Crops
+    </a>
+</div>
+
+            <div class="feature-card">
+                <h3>🛒 Other Farmers' Crops</h3>
+                <p>View crops added by other farmers and buy them.</p>
+                <a href="crop-list.html?view=others" class="btn blue">View Crops</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>📦 Received Orders</h3>
+                <p>Manage orders received for your crops.</p>
+                <a href="received-orders.html" class="btn blue">View Orders</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🏛 Government Schemes</h3>
+                <p>View agricultural government schemes.</p>
+                <a href="government-schemes.html" class="btn green">View Schemes</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>⚖️ Farmers' Rights</h3>
+                <p>Learn about farmers' rights and protections.</p>
+                <a href="farmer-rights.html" class="btn green">View Rights</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🎥 Farming Videos</h3>
+                <p>Learn useful agricultural practices.</p>
+                <a href="videos.html" class="btn orange">Watch Videos</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🌱 Advanced Farming</h3>
+                <p>Explore modern and smart farming techniques.</p>
+                <a href="advanced-farming.html" class="btn green">Explore</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>⭐ Farmer Reviews</h3>
+                <p>View ratings and reviews related to your crops.</p>
+                <a href="farmer-reviews.html" class="btn orange">View Reviews</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+
+    <script>
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        logoutBtn.addEventListener("click", () => {
+            localStorage.clear();
+            window.location.href = "../login.html";
+        });
+    </script>
+
+</body>
+</html>

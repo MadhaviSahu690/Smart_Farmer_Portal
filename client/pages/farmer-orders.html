@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Orders - Smart Farmer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-green-50">
+    <header class="bg-green-900 p-5 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <h1 class="text-2xl font-bold">Received Orders</h1>
+            <a href="farmer-dashboard.html" class="rounded-lg bg-white px-4 py-2 text-green-900">
+                Dashboard
+            </a>
+        </div>
+    </header>
+    <main class="mx-auto max-w-7xl p-8">
+        <div id="noOrders" class="hidden rounded-xl bg-white p-6 text-gray-600">
+            No orders received yet.
+        </div>
+        <div id="ordersContainer"></div>
+    </main>
+    <script src="../js/farmer-orders.js"></script>
+</body>
+</html>

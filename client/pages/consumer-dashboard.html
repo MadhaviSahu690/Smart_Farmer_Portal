@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farmer - Consumer Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #065F46;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f8e9;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #065F46, #10B981);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .lang-toggle, .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover,
+        .btn-small.active {
+            background: white;
+            color: #065F46;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #065F46;
+            border-bottom-color: #10B981;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #065F46;
+            margin-bottom: 8px;
+        }
+
+        .card-meta {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .card-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #10B981;
+            margin-bottom: 12px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #065F46, #10B981);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 95, 70, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #065F46;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            flex: 1;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+        }
+
+        .step.active {
+            background: #10B981;
+        }
+
+        .order-item {
+            background: #f9f9f9;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .order-item-title {
+            font-weight: 600;
+            color: #065F46;
+        }
+
+        .order-item-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-shipped {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🌾 Smart Farmer - Consumer</h1>
+        <div class="header-right">
+            <div class="lang-toggle">
+                <button class="btn-small lang-btn active" data-language="en" onclick="changeLanguage('en')">English</button>
+                <button class="btn-small lang-btn" data-language="hi" onclick="changeLanguage('hi')">हिन्दी</button>
+            </div>
+            <div class="user-info">
+                <span id="userName">Consumer</span>
+                <button class="btn-small" onclick="logout()" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="browse" onclick="switchTab('browse')">
+                <span id="tabBrowse">🛍️ Browse Crops</span>
+            </button>
+            <button class="tab-btn" data-tab="homemade" onclick="switchTab('homemade')">
+                <span id="tabHomemade">🍞 Homemade Products</span>
+            </button>
+            <button class="tab-btn" data-tab="myorders" onclick="switchTab('myorders')">
+                <span id="tabOrders">📦 My Orders</span>
+            </button>
+        </div>
+
+        <!-- Browse Crops Tab -->
+        <div id="browse-tab" style="display: block;">
+            <div class="content" id="cropsContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">⏳</div>
+                    <p id="loadingText">Loading crops...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Homemade Products Tab -->
+        <div id="homemade-tab" style="display: none;">
+            <div class="content" id="productsContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">⏳</div>
+                    <p id="loadingText2">Loading products...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Orders Tab -->
+        <div id="myorders-tab" style="display: none;">
+            <div id="ordersContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <p id="noOrdersText">No orders yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Modal -->
+    <div class="modal" id="buyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="buyTitle">Add to Cart</h2>
+                <button class="close-modal" onclick="closeBuyModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1"></div>
+                    <div class="step" id="step2"></div>
+                    <div class="step" id="step3"></div>
+                </div>
+
+                <!-- Step 1: Quantity -->
+                <div id="step1-content">
+                    <div id="itemDetails" style="background: #f9f9f9; padding: 16px; border-radius: 8px; margin-bottom: 20px;"></div>
+                    
+                    <div class="form-group">
+                        <label id="quantityLabel">Quantity</label>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-secondary" onclick="decreaseQuantity()">−</button>
+                            <input type="number" id="quantity" value="1" min="1" style="flex: 1; text-align: center;">
+                            <button class="btn btn-secondary" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+                        <div style="font-weight: 600; color: #065F46;">
+                            <span id="totalLabel">Total Price:</span>
+                            <span id="totalPrice" style="font-size: 20px;">₹0</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="goToStep2()">
+                        <span id="continueBtn1">Continue to Address</span> →
+                    </button>
+                </div>
+
+                <!-- Step 2: Address -->
+                <div id="step2-content" style="display: none;">
+                    <div class="form-group">
+                        <label id="nameLabel">Full Name</label>
+                        <input type="text" id="shipName" placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="phoneLabel">Phone Number</label>
+                        <input type="tel" id="shipPhone" placeholder="10-digit phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="addressLabel">Address</label>
+                        <textarea id="shipAddress" rows="3" placeholder="House/Building, Street name"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="cityLabel">City</label>
+                            <input type="text" id="shipCity" placeholder="City name">
+                        </div>
+                        <div class="form-group">
+                            <label id="stateLabel">State</label>
+                            <input type="text" id="shipState" placeholder="State name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="pincodeLabel">Pincode</label>
+                        <input type="text" id="shipPincode" placeholder="6-digit pincode">
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary" onclick="goToStep1()">← Back</button>
+                        <button class="btn btn-primary" onclick="goToStep3()">
+                            <span id="continueBtn2">Continue to Payment</span> →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div id="step3-content" style="display: none;">
+                    <h3 id="paymentMethodLabel" style="margin-bottom: 16px;">Select Payment Method</h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px;">
+                        <label style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="paymentMethod" value="upi" checked>
+                            <span>💳 <strong id="upiLabel">UPI</strong> - Instant</span>
+                        </label>
+                        <label style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="paymentMethod" value="card">
+                            <span>💳 <strong id="cardLabel">Credit/Debit Card</strong></span>
+                        </label>
+                        <label style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="paymentMethod" value="netbanking">
+                            <span>🏦 <strong id="bankLabel">Net Banking</strong></span>
+                        </label>
+                    </div>
+
+                    <div style="background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                        <strong id="finalAmountLabel">Order Summary:</strong>
+                        <div id="orderSummary"></div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary" onclick="goToStep2()">← Back</button>
+                        <button class="btn btn-primary" onclick="placeOrder()">
+                            <span id="placeOrderBtn">Place Order & Pay</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div class="modal" id="trackingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="trackingTitle">Order Tracking</h2>
+                <button class="close-modal" onclick="closeTrackingModal()">×</button>
+            </div>
+            <div class="modal-body" id="trackingContent"></div>
+        </div>
+    </div>
+
+    <script src="../js/consumer-dashboard.js"></script>
+
+    <script>
+        let currentLanguage = 'en';
+        let currentItem = null;
+        let currentStep = 1;
+
+        const translations = {
+            en: {
+                tabBrowse: '🛍️ Browse Crops',
+                tabHomemade: '🍞 Homemade Products',
+                tabOrders: '📦 My Orders',
+                buyTitle: 'Add to Cart',
+                quantityLabel: 'Quantity',
+                continueBtn1: 'Continue to Address',
+                continueBtn2: 'Continue to Payment',
+                nameLabel: 'Full Name',
+                phoneLabel: 'Phone Number',
+                addressLabel: 'Address',
+                cityLabel: 'City',
+                stateLabel: 'State',
+                pincodeLabel: 'Pincode',
+                paymentMethodLabel: 'Select Payment Method',
+                upiLabel: 'UPI',
+                cardLabel: 'Credit/Debit Card',
+                bankLabel: 'Net Banking',
+                finalAmountLabel: 'Order Summary:',
+                placeOrderBtn: 'Place Order & Pay',
+                totalLabel: 'Total Price:',
+                logoutBtn: 'Logout',
+                loadingText: 'Loading crops...',
+                noOrdersText: 'No orders yet',
+                viewDetails: 'View Details',
+                trackOrder: 'Track Order',
+                trackingTitle: 'Order Tracking'
+            },
+            hi: {
+                tabBrowse: '🛍️ फसलें ब्राउज करें',
+                tabHomemade: '🍞 होममेड उत्पाद',
+                tabOrders: '📦 मेरे ऑर्डर',
+                buyTitle: 'कार्ट में जोड़ें',
+                quantityLabel: 'मात्रा',
+                continueBtn1: 'पता पर जारी रखें',
+                continueBtn2: 'भुगतान पर जारी रखें',
+                nameLabel: 'पूरा नाम',
+                phoneLabel: 'फोन नंबर',
+                addressLabel: 'पता',
+                cityLabel: 'शहर',
+                stateLabel: 'राज्य',
+                pincodeLabel: 'पिनकोड',
+                paymentMethodLabel: 'भुगतान विधि चुनें',
+                upiLabel: 'यूपीआई',
+                cardLabel: 'क्रेडिट/डेबिट कार्ड',
+                bankLabel: 'नेट बैंकिंग',
+                finalAmountLabel: 'ऑर्डर सारांश:',
+                placeOrderBtn: 'ऑर्डर करें और भुगतान करें',
+                totalLabel: 'कुल मूल्य:',
+                logoutBtn: 'लॉगआउट',
+                loadingText: 'फसलें लोड हो रही हैं...',
+                noOrdersText: 'अभी तक कोई ऑर्डर नहीं',
+                viewDetails: 'विवरण देखें',
+                trackOrder: 'ऑर्डर ट्रैक करें',
+                trackingTitle: 'ऑर्डर ट्रैकिंग'
+            }
+        };
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const t = translations[lang];
+
+            // Update UI texts
+            document.querySelectorAll('[id^="tab"]').forEach(el => {
+                const key = el.id.replace('tab', '').toLowerCase();
+                if (t[`tab${key.charAt(0).toUpperCase() + key.slice(1)}`]) {
+                    el.textContent = t[`tab${key.charAt(0).toUpperCase() + key.slice(1)}`];
+                }
+            });
+
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.language === lang);
+            });
+
+            // Reload data with new language
+            loadCrops();
+            loadProducts();
+            loadMyOrders();
+        }
+
+        function switchTab(tab) {
+            // Hide all tabs
+            document.getElementById('browse-tab').style.display = 'none';
+            document.getElementById('homemade-tab').style.display = 'none';
+            document.getElementById('myorders-tab').style.display = 'none';
+
+            // Show selected tab
+            document.getElementById(tab + '-tab').style.display = 'block';
+
+            // Update active button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+
+            // Load data if needed
+            if (tab === 'browse') loadCrops();
+            if (tab === 'homemade') loadProducts();
+            if (tab === 'myorders') loadMyOrders();
+        }
+
+        function loadCrops() {
+            const token = localStorage.getItem('token');
+            fetch('/api/crops/', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    renderCrops(data.crops);
+                }
+            })
+            .catch(err => console.log('Load crops error:', err));
+        }
+
+        function renderCrops(crops) {
+            const container = document.getElementById('cropsContainer');
+            if (crops.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🌾</div><p>No crops available</p></div>`;
+                return;
+            }
+
+            container.innerHTML = crops.map(crop => `
+                <div class="card">
+                    <img src="/uploads/${crop.image || 'default.jpg'}" class="card-image" onerror="this.src='https://via.placeholder.com/280x200?text=${crop.crop_name}'">
+                    <div class="card-body">
+                        <div class="card-title">${crop.crop_name}</div>
+                        <div class="card-meta">${crop.crop_type} • ${crop.season}</div>
+                        <div class="card-price">₹${crop.price}</div>
+                        <div class="card-meta">Stock: ${crop.quantity} ${crop.unit || 'kg'}</div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="openBuyModal(${crop.id}, 'crop', '${crop.crop_name}', ${crop.price})">
+                                🛒 Buy
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewDetails(${crop.id}, 'crop')">
+                                ℹ️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadProducts() {
+            fetch('/api/homemade/')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    renderProducts(data.products);
+                }
+            })
+            .catch(err => console.log('Load products error:', err));
+        }
+
+        function renderProducts(products) {
+            const container = document.getElementById('productsContainer');
+            if (products.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🍞</div><p>No products available</p></div>`;
+                return;
+            }
+
+            container.innerHTML = products.map(p => `
+                <div class="card">
+                    <img src="/uploads/${p.image || 'default.jpg'}" class="card-image" onerror="this.src='https://via.placeholder.com/280x200?text=${p.name}'">
+                    <div class="card-body">
+                        <div class="card-title">${p.name}</div>
+                        <div class="card-meta">${p.category} • ${p.farmer_name}</div>
+                        <div class="card-price">₹${p.price}</div>
+                        <div class="card-meta">Stock: ${p.stock} ${p.unit}</div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="openBuyModal(${p.id}, 'product', '${p.name}', ${p.price})">
+                                🛒 Buy
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewDetails(${p.id}, 'product')">
+                                ℹ️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadMyOrders() {
+            const token = localStorage.getItem('token');
+            fetch('/api/tracking/my-orders', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    renderOrders(data.orders);
+                }
+            })
+            .catch(err => console.log('Load orders error:', err));
+        }
+
+        function renderOrders(orders) {
+            const container = document.getElementById('ordersContainer');
+            if (orders.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><p>No orders yet</p></div>`;
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+                <div class="order-item">
+                    <div class="order-item-title">${order.itemName}</div>
+                    <div class="card-meta">Order ID: #${order.orderId} • ${new Date(order.orderDate).toLocaleDateString()}</div>
+                    <div class="card-meta">Qty: ${order.quantity} • From: ${order.sellerName}</div>
+                    <span class="order-item-status status-${order.status.toLowerCase().replace(' ', '')}">${order.latestStatus || order.status}</span>
+                    ${order.latestLocation ? `<div class="card-meta" style="margin-top: 8px;">📍 ${order.latestLocation}</div>` : ''}
+                    <button class="btn btn-primary" style="margin-top: 12px; width: 100%;" onclick="openTrackingModal(${order.orderId})">
+                        🗺️ Track Order
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openBuyModal(id, type, name, price) {
+            currentItem = { id, type, name, price, quantity: 1 };
+            document.getElementById('buyModal').classList.add('active');
+            currentStep = 1;
+            updateStep();
+            renderItemDetails();
+            updateTotal();
+        }
+
+        function closeBuyModal() {
+            document.getElementById('buyModal').classList.remove('active');
+            currentStep = 1;
+        }
+
+        function renderItemDetails() {
+            document.getElementById('itemDetails').innerHTML = `
+                <div><strong>${currentItem.name}</strong></div>
+                <div class="card-meta">Price: ₹${currentItem.price}</div>
+            `;
+        }
+
+        function increaseQuantity() {
+            document.getElementById('quantity').value = parseInt(document.getElementById('quantity').value) + 1;
+            updateTotal();
+        }
+
+        function decreaseQuantity() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            if (qty > 1) {
+                document.getElementById('quantity').value = qty - 1;
+                updateTotal();
+            }
+        }
+
+        function updateTotal() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            const total = qty * currentItem.price;
+            document.getElementById('totalPrice').textContent = '₹' + total.toLocaleString();
+            currentItem.quantity = qty;
+            currentItem.total = total;
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            document.getElementById('orderSummary').innerHTML = `
+                <div style="margin-top: 8px;">
+                    <div>Item: ${currentItem.name}</div>
+                    <div>Quantity: ${currentItem.quantity}</div>
+                    <div style="font-weight: 600;">Total: ₹${currentItem.total}</div>
+                </div>
+            `;
+        }
+
+        function goToStep(step) {
+            currentStep = step;
+            updateStep();
+        }
+
+        function goToStep1() { goToStep(1); }
+        function goToStep2() {
+            if (parseInt(document.getElementById('quantity').value) > 0) {
+                goToStep(2);
+            }
+        }
+        function goToStep3() {
+            if (validateAddress()) {
+                goToStep(3);
+            }
+        }
+
+        function validateAddress() {
+            if (!document.getElementById('shipName').value || !document.getElementById('shipPhone').value || 
+                !document.getElementById('shipAddress').value || !document.getElementById('shipCity').value ||
+                !document.getElementById('shipState').value || !document.getElementById('shipPincode').value) {
+                alert('Please fill all address fields');
+                return false;
+            }
+            return true;
+        }
+
+        function updateStep() {
+            // Hide all steps
+            document.getElementById('step1-content').style.display = 'none';
+            document.getElementById('step2-content').style.display = 'none';
+            document.getElementById('step3-content').style.display = 'none';
+
+            // Show current step
+            document.getElementById('step' + currentStep + '-content').style.display = 'block';
+
+            // Update indicators
+            document.getElementById('step1').classList.toggle('active', currentStep >= 1);
+            document.getElementById('step2').classList.toggle('active', currentStep >= 2);
+            document.getElementById('step3').classList.toggle('active', currentStep >= 3);
+        }
+
+        function placeOrder() {
+            const token = localStorage.getItem('token');
+            const orderData = {
+                item_type: currentItem.type,
+                item_id: currentItem.type === 'crop' ? currentItem.id : null,
+                product_id: currentItem.type === 'product' ? currentItem.id : null,
+                quantity: currentItem.quantity,
+                ship_name: document.getElementById('shipName').value,
+                ship_phone: document.getElementById('shipPhone').value,
+                ship_address: document.getElementById('shipAddress').value,
+                ship_city: document.getElementById('shipCity').value,
+                ship_state: document.getElementById('shipState').value,
+                ship_pincode: document.getElementById('shipPincode').value
+            };
+
+            fetch('/api/orders/place', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    initiatePayment(data.orderId, currentItem.total);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(err => {
+                console.log('Order error:', err);
+                alert('Failed to place order');
+            });
+        }
+
+        function initiatePayment(orderId, amount) {
+            const token = localStorage.getItem('token');
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            fetch('/api/payments/initiate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    order_id: orderId,
+                    amount: amount,
+                    method: method
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(`Payment initiated! Reference: ${data.reference}\n\nRedirecting to payment gateway...`);
+                    // In production, redirect to actual payment gateway
+                    setTimeout(() => {
+                        simulatePaymentSuccess(data.paymentId, data.reference, orderId);
+                    }, 2000);
+                }
+            })
+            .catch(err => console.log('Payment error:', err));
+        }
+
+        function simulatePaymentSuccess(paymentId, reference, orderId) {
+            const token = localStorage.getItem('token');
+            
+            fetch('/api/payments/verify', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    paymentId: paymentId,
+                    reference: reference,
+                    transactionId: 'TXN_' + Date.now(),
+                    status: 'success'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ Payment successful! Order confirmed.');
+                    closeBuyModal();
+                    loadMyOrders();
+                }
+            })
+            .catch(err => console.log('Verify error:', err));
+        }
+
+        function openTrackingModal(orderId) {
+            const token = localStorage.getItem('token');
+            fetch(`/api/tracking/${orderId}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    renderTracking(data.tracking);
+                    document.getElementById('trackingModal').classList.add('active');
+                }
+            })
+            .catch(err => console.log('Tracking error:', err));
+        }
+
+        function renderTracking(tracking) {
+            const timeline = tracking.map((t, i) => `
+                <div style="display: flex; gap: 16px; margin-bottom: 20px;">
+                    <div style="text-align: center; width: 40px;">
+                        <div style="width: 20px; height: 20px; background: #10B981; border-radius: 50%; margin: 0 auto;"></div>
+                        ${i < tracking.length - 1 ? `<div style="width: 2px; height: 40px; background: #10B981; margin: 4px auto;"></div>` : ''}
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: #065F46;">${t.status}</div>
+                        ${t.location ? `<div class="card-meta">📍 ${t.location}</div>` : ''}
+                        ${t.note ? `<div class="card-meta">${t.note}</div>` : ''}
+                        <div class="card-meta">${new Date(t.created_at).toLocaleString()}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('trackingContent').innerHTML = timeline || '<p>No tracking updates yet</p>';
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('trackingModal').classList.remove('active');
+        }
+
+        function viewDetails(id, type) {
+            alert(`Viewing details for ${type} #${id}`);
+            // Implement detailed view
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = '../login.html';
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            document.getElementById('userName').textContent = user.name || 'Consumer';
+            
+            const lang = localStorage.getItem('language') || 'en';
+            changeLanguage(lang);
+            loadCrops();
+        });
+    </script>
+</body>
+</html>

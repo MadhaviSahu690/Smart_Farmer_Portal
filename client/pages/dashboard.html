@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Dashboard - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-green-50 min-h-screen">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="bg-green-900 text-white shadow-lg">
+
+        <div
+            class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+
+            <div>
+
+                <h1 class="text-3xl font-bold">
+                    🌾 Smart Farmer
+                </h1>
+
+                <p class="text-green-100 mt-1 ">
+                    Farmer Dashboard
+                </p>
+
+            </div>
+
+
+            <div class="flex items-center gap-4">
+
+                <div class="text-right">
+
+                    <p class="text-sm text-green-100">
+                        Welcome
+                    </p>
+
+                    <p
+                        id="userName"
+                        class="font-semibold">
+                        Farmer
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="logoutBtn"
+                    class="bg-red-600 hover:bg-yellow-400 px-5 py-2 rounded-lg font-semibold">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+
+        <!-- Welcome Section -->
+
+        <section
+            class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+
+            <h2
+                class="text-3xl font-bold text-green-900">
+
+                Welcome to your Farmer Dashboard 🌱
+
+            </h2>
+
+            <p class="text-gray-600 mt-2">
+
+                Manage your crops, orders and explore
+                farming resources from one place.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- ================= STAT CARDS ================= -->
+
+        <section
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+
+            <!-- My Crops -->
+
+            <div
+                class="bg-white rounded-xl shadow-lg p-6">
+
+                <div class="text-4xl">
+                    🌾
+                </div>
+
+                <h3
+                    class="text-lg font-semibold text-gray-700 mt-3">
+
+                    My Crops
+
+                </h3>
+
+                <p
+                    id="cropCount"
+                    class="text-3xl font-bold text-green-900 mt-2">
+
+                    0
+
+                </p>
+
+                <p class="text-gray-500 text-sm mt-1">
+
+                    Total crops listed
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Orders Received -->
+
+            <div
+                class="bg-white rounded-xl shadow-lg p-6">
+
+                <div class="text-4xl">
+                    📦
+                </div>
+
+                <h3
+                    class="text-lg font-semibold text-gray-700 mt-3">
+
+                    Orders Received
+
+                </h3>
+
+                <p
+                    id="orderCount"
+                    class="text-3xl font-bold text-green-900 mt-2">
+
+                    0
+
+                </p>
+
+                <p class="text-gray-500 text-sm mt-1">
+
+                    Orders from consumers
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Pending Orders -->
+
+            <div
+                class="bg-white rounded-xl shadow-lg p-6">
+
+                <div class="text-4xl">
+                    ⏳
+                </div>
+
+                <h3
+                    class="text-lg font-semibold text-gray-700 mt-3">
+
+                    Pending Orders
+
+                </h3>
+
+                <p
+                    id="pendingOrderCount"
+                    class="text-3xl font-bold text-yellow-600 mt-2">
+
+                    0
+
+                </p>
+
+                <p class="text-gray-500 text-sm mt-1">
+
+                    Orders waiting for action
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Role -->
+
+            <div
+                class="bg-white rounded-xl shadow-lg p-6">
+
+                <div class="text-4xl">
+                    👨‍🌾
+                </div>
+
+                <h3
+                    class="text-lg font-semibold text-gray-700 mt-3">
+
+                    Account Type
+
+                </h3>
+
+                <p
+                    id="userRole"
+                    class="text-2xl font-bold text-green-900 mt-2">
+
+                    Farmer
+
+                </p>
+
+                <p class="text-gray-500 text-sm mt-1">
+
+                    Smart Farmer account
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= FEATURE CARDS ================= -->
+
+        <h2
+            class="text-3xl font-bold text-green-900 mb-6">
+
+            Farmer Services & Resources
+
+        </h2>
+
+
+
+        <section
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+            <!-- 1. Add Crop -->
+
+            <a
+                href="add-crop.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🌱
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Add Crop
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Add your crops with quantity,
+                    price, season and description.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 2. My Crops -->
+
+            <a
+                href="crop-list.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🌾
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    My Crops
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    View, edit and delete your
+                    listed crops.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 3. Received Orders -->
+
+            <a
+                href="received-orders.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    📦
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Received Orders
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    View consumer orders and
+                    update their status.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 4. My Orders -->
+
+            <a
+                href="my-orders.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🛒
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    My Orders
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    View your placed orders and
+                    their current status.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 5. Disease Detection -->
+
+            <a
+                href="disease-detection.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🔬
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Disease Detection
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Upload a crop image and
+                    check possible plant diseases.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 6. Government Schemes -->
+
+            <a
+                href="government-schemes.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🏛️
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Government Schemes
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Explore government schemes,
+                    benefits and official resources.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 7. Organic Fertilizer -->
+
+            <a
+                href="organic-fertilizer.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🌱
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Organic Fertilizer
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Learn about organic fertilizers,
+                    benefits, preparation and usage.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 8. Advanced Farming -->
+
+            <a
+                href="advanced-farming.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🚜
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Advanced Farming
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Learn modern farming techniques,
+                    irrigation, crop rotation,
+                    soil testing and more.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 9. Farmer Rights -->
+
+            <a
+                href="farmer-rights.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    ⚖️
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Farmer Rights & Support
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Learn about farmer support,
+                    agricultural information and
+                    official resources.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 10. Agricultural Information -->
+
+            <a
+                href="farmer-rights.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    📚
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Farmer Information
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Access useful agricultural
+                    information and support resources.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 11. Profile -->
+
+            <a
+                href="profile.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    👤
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    My Profile
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    View your account and
+                    personal information.
+
+                </p>
+
+            </a>
+
+
+
+            <!-- 12. Help -->
+
+            <a
+                href="farmer-rights.html"
+                class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-1 transition">
+
+                <div class="text-5xl mb-4">
+                    🆘
+                </div>
+
+                <h3
+                    class="text-2xl font-bold text-green-900">
+
+                    Help & Support
+
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+
+                    Find useful support and
+                    agricultural resources.
+
+                </p>
+
+            </a>
+
+
+        </section>
+
+
+
+        <!-- ================= QUICK INFORMATION ================= -->
+
+        <section
+            class="bg-white rounded-2xl shadow-lg p-6 mt-10">
+
+            <h2
+                class="text-2xl font-bold text-green-900">
+
+                🌾 Smart Farming
+
+            </h2>
+
+            <p class="text-gray-600 mt-3">
+
+                Smart Farmer helps farmers manage
+                crops, orders and access useful
+                agricultural information from one
+                platform.
+
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer
+        class="bg-green-900 text-white text-center font-bold p-5 mt-10">
+
+        <p>
+            © 2026 Smart Farmer | Farmer Support Platform
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        console.log("Farmer Dashboard Loaded");
+
+
+        // Get logged-in user
+
+        const user =
+            JSON.parse(
+                localStorage.getItem("user")
+            );
+
+
+        const token =
+            localStorage.getItem("token");
+
+
+        // Check login
+
+        if (!token || !user) {
+
+            window.location.href =
+                "../login.html";
+
+        }
+
+
+        // Display user information
+
+        if (user) {
+
+            document.getElementById(
+                "userName"
+            ).textContent =
+                user.name ||
+                user.username ||
+                user.email ||
+                "Farmer";
+
+
+            document.getElementById(
+                "userRole"
+            ).textContent =
+                user.role ||
+                "Farmer";
+
+        }
+
+
+        // Logout
+
+        document.getElementById(
+            "logoutBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                localStorage.removeItem(
+                    "token"
+                );
+
+                localStorage.removeItem(
+                    "user"
+                );
+
+                window.location.href =
+                    "../login.html";
+
+            }
+        );
+
+
+        // Load crop count
+
+        async function loadCropCount() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/crops/my-count",
+                        {
+                            headers: {
+                                "Authorization":
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    response.ok &&
+                    data.success
+                ) {
+
+                    document.getElementById(
+                        "cropCount"
+                    ).textContent =
+                        data.totalCrops || 0;
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.log(
+                    "Crop Count Error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // Load received orders
+
+        async function loadOrderCount() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/orders/received",
+                        {
+                            headers: {
+                                "Authorization":
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    response.ok &&
+                    data.success
+                ) {
+
+                    const orders =
+                        data.orders || [];
+
+
+                    document.getElementById(
+                        "orderCount"
+                    ).textContent =
+                        orders.length;
+
+
+                    const pending =
+                        orders.filter(
+                            order =>
+                                order.status ===
+                                "Pending"
+                        );
+
+
+                    document.getElementById(
+                        "pendingOrderCount"
+                    ).textContent =
+                        pending.length;
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.log(
+                    "Order Count Error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        loadCropCount();
+
+        loadOrderCount();
+
+    </script>
+
+
+</body>
+
+</html>

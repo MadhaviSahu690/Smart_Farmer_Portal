@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+
+<body class="bg-green-100">
+
+
+    <!-- Header -->
+
+    <div class="bg-green-700 text-white p-5">
+
+        <div class="flex justify-between items-center">
+
+            <h1 class="text-3xl font-bold">
+                🌾 Smart Farmer
+            </h1>
+
+            <a
+                href="consumer-dashboard.html"
+                class="bg-white text-green-800 px-5 py-2 rounded-lg">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Main Content -->
+
+    <div class="p-10">
+
+        <h2 class="text-4xl font-bold text-green-700 mb-8">
+
+            🛒 My Orders
+
+        </h2>
+
+<div class="bg-white shadow-lg rounded-xl p-5 mb-8">
+
+    <label
+        for="statusFilter"
+        class="font-bold text-gray-700">
+
+        Filter Orders:
+
+    </label>
+
+    <select
+        id="statusFilter"
+        class="border border-gray-300 rounded-lg px-4 py-2 ml-3">
+
+        <option value="All">
+            All Orders
+        </option>
+
+        <option value="Pending">
+            🟡 Pending
+        </option>
+
+        <option value="Accepted">
+            🔵 Accepted
+        </option>
+
+        <option value="Rejected">
+            🔴 Rejected
+        </option>
+
+        <option value="Completed">
+            🟢 Completed
+        </option>
+
+    </select>
+
+</div>
+
+
+        <!-- Orders Container -->
+
+        <div
+            id="ordersContainer"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        </div>
+
+
+        <!-- No Orders -->
+
+        <p
+            id="noOrders"
+            class="hidden text-xl text-gray-600 mt-10">
+
+            You have not placed any orders yet.
+
+        </p>
+
+
+    </div>
+
+
+
+    <script src="../js/orders.js"></script>
+
+</body>
+
+</html>

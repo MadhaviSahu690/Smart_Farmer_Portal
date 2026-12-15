@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disease Detection - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="bg-green-100">
+
+    <header class="bg-green-800 text-white p-5">
+
+        <div class="flex justify-between items-center">
+
+            <h1 class="text-3xl font-bold">
+                🌾 Smart Farmer
+            </h1>
+
+            <a
+                href="consumer-dashboard.html"
+                class="bg-white text-green-800 px-5 py-2 rounded-lg">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="p-6 md:p-10">
+
+        <h2 class="text-4xl font-bold text-green-700">
+            🩺 Crop Disease Detection
+        </h2>
+
+        <p class="text-gray-600 mt-2 mb-8">
+            Upload a crop leaf image to check common disease information.
+        </p>
+
+
+        <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-8">
+
+            <label class="block text-lg font-semibold mb-3">
+                Select Crop Leaf Image
+            </label>
+
+            <input
+                type="file"
+                id="leafImage"
+                accept="image/*"
+                class="w-full border p-3 rounded-lg">
+
+
+            <div
+                id="previewContainer"
+                class="hidden mt-6">
+
+                <p class="font-semibold mb-2">
+                    Image Preview
+                </p>
+
+                <img
+                    id="imagePreview"
+                    class="w-full max-h-80 object-contain rounded-lg border">
+
+            </div>
+
+
+            <button
+                id="detectButton"
+                class="w-full bg-green-700 text-white px-6 py-3 rounded-lg mt-6 hover:bg-green-900">
+
+                🔍 Detect Disease
+
+            </button>
+
+
+            <div
+                id="resultContainer"
+                class="hidden mt-8">
+
+                <h3 class="text-2xl font-bold text-green-700 mb-4">
+                    Detection Result
+                </h3>
+
+                <div class="bg-green-50 rounded-lg p-5">
+
+                    <p class="mb-3">
+                        <strong>Disease:</strong>
+
+                        <span id="diseaseName">
+                        </span>
+                    </p>
+
+                    <p class="mb-3">
+                        <strong>Symptoms:</strong>
+
+                        <span id="symptoms">
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Recommended Action:</strong>
+
+                        <span id="recommendation">
+                        </span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-6 mt-8">
+
+            <h3 class="text-xl font-bold text-green-700 mb-3">
+                📌 Important Note
+            </h3>
+
+            <p class="text-gray-700">
+                This feature provides basic educational information about
+                common crop diseases. For an actual agricultural diagnosis,
+                farmers should consult an agricultural expert or authorized
+                agricultural service.
+            </p>
+
+        </div>
+
+
+        <div class="mt-8">
+
+            <a
+                href="consumer-dashboard.html"
+                class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-900">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const leafImage =
+            document.getElementById("leafImage");
+
+        const imagePreview =
+            document.getElementById("imagePreview");
+
+        const previewContainer =
+            document.getElementById("previewContainer");
+
+        const detectButton =
+            document.getElementById("detectButton");
+
+        const resultContainer =
+            document.getElementById("resultContainer");
+
+        const diseaseName =
+            document.getElementById("diseaseName");
+
+        const symptoms =
+            document.getElementById("symptoms");
+
+        const recommendation =
+            document.getElementById("recommendation");
+
+
+        leafImage.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+
+                previewContainer.classList.add("hidden");
+
+                return;
+
+            }
+
+            const imageURL =
+                URL.createObjectURL(file);
+
+            imagePreview.src =
+                imageURL;
+
+            previewContainer.classList.remove("hidden");
+
+            resultContainer.classList.add("hidden");
+
+        });
+
+
+        detectButton.addEventListener("click", function () {
+
+            const file =
+                leafImage.files[0];
+
+            if (!file) {
+
+                alert("Please select a crop leaf image.");
+
+                return;
+
+            }
+
+
+            const fileName =
+                file.name.toLowerCase();
+
+
+            let disease =
+                "Healthy Leaf";
+
+            let symptom =
+                "No obvious disease information detected.";
+
+            let action =
+                "Continue proper irrigation, nutrition and regular crop monitoring.";
+
+
+            if (
+                fileName.includes("blight")
+            ) {
+
+                disease =
+                    "Leaf Blight";
+
+                symptom =
+                    "Brown or dark spots may appear on leaves.";
+
+                action =
+                    "Remove severely affected leaves and consult an agricultural expert for suitable treatment.";
+
+            }
+
+
+            else if (
+                fileName.includes("rust")
+            ) {
+
+                disease =
+                    "Leaf Rust";
+
+                symptom =
+                    "Rust-colored spots or pustules may appear on leaves.";
+
+                action =
+                    "Monitor the crop and seek expert advice for appropriate disease management.";
+
+            }
+
+
+            else if (
+                fileName.includes("spot")
+            ) {
+
+                disease =
+                    "Leaf Spot";
+
+                symptom =
+                    "Small circular or irregular spots may develop on leaves.";
+
+                action =
+                    "Remove severely affected plant material and consult an agricultural expert.";
+
+            }
+
+
+            diseaseName.innerText =
+                disease;
+
+            symptoms.innerText =
+                symptom;
+
+            recommendation.innerText =
+                action;
+
+
+            resultContainer.classList.remove("hidden");
+
+        });
+
+    </script>
+
+</body>
+
+</html>

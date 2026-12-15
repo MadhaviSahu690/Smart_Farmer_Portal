@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+</head>
+
+
+<body class="bg-green-100">
+
+
+    <!-- Header -->
+
+    <div class="bg-green-800 text-white p-5">
+
+        <div class="flex justify-between items-center">
+
+            <h1 class="text-3xl font-bold">
+                🌾 Smart Farmer
+            </h1>
+
+            <a
+                href="consumer-dashboard.html"
+                class="bg-white text-green-800 px-5 py-2 rounded-lg">
+
+                ← Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main -->
+
+    <div class="p-10">
+
+        <h2 class="text-4xl font-bold text-green-700 mb-8">
+
+            🛒 My Orders
+
+        </h2>
+
+
+        <div
+            id="ordersContainer"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <p>
+                Loading orders...
+            </p>
+
+        </div>
+
+    </div>
+    
+<div id="orderTracking"></div>
+
+    <script src="../js/my-orders.js"></script>
+
+</body>
+
+</html>

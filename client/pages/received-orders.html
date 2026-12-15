@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Received Orders - Smart Farmer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <h2>📦 Received Orders</h2>
+
+    <p>
+        Orders placed by consumers for your crops will appear here.
+    </p>
+
+    <br>
+<!-- ==========================================
+     ORDER FILTER
+=========================================== -->
+
+<div class="filter-box">
+
+    <label for="orderStatusFilter">
+        <b>Filter Orders:</b>
+    </label>
+
+    <select id="orderStatusFilter">
+
+        <option value="All">
+            All Orders
+        </option>
+
+        <option value="Pending">
+            🟡 Pending
+        </option>
+
+        <option value="Accepted">
+            🔵 Accepted
+        </option>
+
+        <option value="Rejected">
+            🔴 Rejected
+        </option>
+
+        <option value="Completed">
+            🟢 Completed
+        </option>
+
+    </select>
+
+</div>
+
+<br>
+
+
+    <div id="ordersContainer">
+
+        <p>Loading orders...</p>
+
+    </div>
+
+
+    <script src="../js/received-orders.js"></script>
+
+</body>
+
+</html>

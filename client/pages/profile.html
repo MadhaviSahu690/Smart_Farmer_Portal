@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - Smart Farmer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-green-50 min-h-screen">
+
+
+    <header class="bg-green-800 text-white p-5">
+
+        <div class="max-w-5xl mx-auto">
+
+            <h1 class="text-3xl font-bold">
+                👤 My Profile
+            </h1>
+
+            <p class="mt-1">
+                View your Smart Farmer account information
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="max-w-3xl mx-auto p-6">
+
+
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+
+            <div class="text-center mb-8">
+
+                <div
+                    class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto text-5xl">
+
+                    👨‍🌾
+
+                </div>
+
+                <h2
+                    id="profileName"
+                    class="text-2xl font-bold text-green-800 mt-4">
+
+                    Farmer
+
+                </h2>
+
+            </div>
+
+
+            <div class="space-y-5">
+
+
+                <div>
+
+                    <label class="font-semibold text-gray-600">
+                        Name
+                    </label>
+
+                    <p
+                        id="name"
+                        class="bg-gray-100 p-3 rounded-lg mt-1">
+
+                        -
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <label class="font-semibold text-gray-600">
+                        Email
+                    </label>
+
+                    <p
+                        id="email"
+                        class="bg-gray-100 p-3 rounded-lg mt-1">
+
+                        -
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <label class="font-semibold text-gray-600">
+                        Account Type
+                    </label>
+
+                    <p
+                        id="role"
+                        class="bg-gray-100 p-3 rounded-lg mt-1">
+
+                        -
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="flex gap-4 mt-8">
+
+                <a
+                    href="dashboard.html"
+                    class="flex-1 text-center bg-green-700 text-white p-3 rounded-lg hover:bg-green-800">
+
+                    Back to Dashboard
+
+                </a>
+
+
+                <button
+                    id="logoutBtn"
+                    class="flex-1 bg-red-500 text-white p-3 rounded-lg hover:bg-red-600">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        console.log("Profile Page Loaded");
+
+
+        const token =
+            localStorage.getItem("token");
+
+
+        const user =
+            JSON.parse(
+                localStorage.getItem("user")
+            );
+
+
+        if (!token || !user) {
+
+            window.location.href =
+                "../login.html";
+
+        }
+
+
+        if (user) {
+
+            const name =
+                user.name ||
+                user.username ||
+                user.email ||
+                "Farmer";
+
+
+            document.getElementById(
+                "profileName"
+            ).textContent = name;
+
+
+            document.getElementById(
+                "name"
+            ).textContent =
+                user.name ||
+                user.username ||
+                "-";
+
+
+            document.getElementById(
+                "email"
+            ).textContent =
+                user.email ||
+                "-";
+
+
+            document.getElementById(
+                "role"
+            ).textContent =
+                user.role ||
+                "user";
+
+        }
+
+
+        document.getElementById(
+            "logoutBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                localStorage.removeItem("token");
+
+                localStorage.removeItem("user");
+
+                window.location.href =
+                    "../login.html";
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
